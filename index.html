@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Deploy OpenClaw on Raspberry Pi | A Complete Guide</title>
+    <meta name="description" content="Learn how to set up and deploy OpenClaw on your Raspberry Pi with this comprehensive, step-by-step guide.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #666666;
+            --color-accent: #d4a574;
+            --color-background: #fafafa;
+            --color-surface: #ffffff;
+            --color-border: #e5e5e5;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Merriweather', Georgia, serif;
+            --spacing-unit: 8px;
+            --max-width: 720px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            color: var(--color-primary);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--color-border);
+            background: var(--color-surface);
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            background: var(--color-surface);
+        }
+
+        .meta {
+            font-size: 13px;
+            color: var(--color-secondary);
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+            color: var(--color-primary);
+        }
+
+        .lead {
+            font-size: 20px;
+            color: var(--color-secondary);
+            line-height: 1.6;
+        }
+
+        /* Content Section */
+        .content {
+            padding: 60px 0;
+            background: var(--color-surface);
+        }
+
+        .content p {
+            margin-bottom: 24px;
+            font-size: 17px;
+            color: #333;
+        }
+
+        .content a {
+            color: var(--color-accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: opacity 0.2s ease;
+        }
+
+        .content a:hover {
+            opacity: 0.7;
+        }
+
+        h2 {
+            font-family: var(--font-sans);
+            font-size: 32px;
+            font-weight: 600;
+            margin: 48px 0 24px;
+            color: var(--color-primary);
+            letter-spacing: -0.5px;
+        }
+
+        h3 {
+            font-family: var(--font-sans);
+            font-size: 24px;
+            font-weight: 600;
+            margin: 32px 0 16px;
+            color: var(--color-primary);
+        }
+
+        /* Code Blocks */
+        pre {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 24px 0;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        code {
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            color: #f8f8f2;
+        }
+
+        p code {
+            background: #f5f5f5;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #d4a574;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 24px 0;
+            padding-left: 28px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 17px;
+            color: #333;
+        }
+
+        /* Blockquote */
+        blockquote {
+            border-left: 3px solid var(--color-accent);
+            margin: 32px 0;
+            padding-left: 24px;
+            font-style: italic;
+            color: var(--color-secondary);
+        }
+
+        /* Note boxes */
+        .note {
+            background: #fef9f5;
+            border: 1px solid #f0e6dc;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 32px 0;
+        }
+
+        .note p {
+            margin-bottom: 0;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .note-title {
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Divider */
+        hr {
+            border: none;
+            border-top: 1px solid var(--color-border);
+            margin: 48px 0;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--color-secondary);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0 40px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .lead {
+                font-size: 17px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--color-accent);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#" class="logo">OpenClaw Blog</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <p class="meta">TUTORIAL • JANUARY 31, 2026 • 10 MIN READ</p>
+            <h1>How to Deploy OpenClaw on Raspberry Pi</h1>
+            <p class="lead">A complete, practical guide to setting up your own AI assistant on a Raspberry Pi. We'll walk through everything from hardware requirements to first-time configuration.</p>
+        </div>
+    </section>
+
+    <main class="content">
+        <div class="container">
+            <p>So you've got a Raspberry Pi lying around and you want to run your own AI assistant. That's awesome. OpenClaw is actually a perfect fit for this — it's lightweight, flexible, and doesn't need a massive GPU to do its thing. In this guide, I'll walk you through the entire process, step by step, with all the details you actually need (and none of the fluff you don't).</p>
+
+            <h2>What You'll Need</h2>
+            <p>Let's start with the hardware. Here's what I recommend for a smooth experience:</p>
+            <ul>
+                <li><strong>Raspberry Pi 4</strong> — I'd suggest the 4GB or 8GB model. The 2GB version works, but you'll hit memory limits faster. Pi 5 is even better if you have one.</li>
+                <li><strong>MicroSD Card</strong> — 16GB minimum, but 32GB or 64GB gives you breathing room. Get a reputable brand (Samsung, SanDisk, etc.) and aim for Class 10 or higher.</li>
+                <li><strong>Power Supply</strong> — Don't cheap out here. An official Raspberry Pi power supply (USB-C for Pi 4) prevents random shutdowns.</li>
+                <li><strong>Case & Cooling</strong> — Not strictly necessary, but a case with a fan keeps things stable under load.</li>
+            </ul>
+
+            <div class="note">
+                <span class="note-title">💡 Pro Tip</span>
+                <p>If you're planning to run this headless (without a monitor), set up SSH during the initial OS installation. It saves you from having to dig out a keyboard later.</p>
+            </div>
+
+            <h2>Step 1: Get Your Pi Ready</h2>
+            <p>First things first — you need a working Raspberry Pi OS. I recommend using the 64-bit version of Raspberry Pi OS (Bookworm or newer). Here's how to set it up:</p>
+
+            <ol>
+                <li>Download the <strong>Raspberry Pi Imager</strong> from the official website. It's available for Windows, macOS, and Linux.</li>
+                <li>Plug in your microSD card and open the imager.</li>
+                <li>Choose <strong>Raspberry Pi OS (64-bit)</strong> as your operating system.</li>
+                <li>Before you write, click the gear icon (or press Ctrl+Shift+X) to configure:
+                    <ul>
+                        <li><strong>Hostname:</strong> Something you'll remember, like <code>pi-openclaw</code></li>
+                        <li><strong>Username:</strong> Create your admin user</li>
+                        <li><strong>Password:</strong> Make it strong (and remember it!)</li>
+                        <li><strong>Enable SSH:</strong> Yes (essential for headless setup)</li>
+                        <li><strong>Wireless LAN:</strong> Set your WiFi credentials</li>
+                    </ul>
+                </li>
+                <li>Write the image and wait for it to finish.</li>
+            </ol>
+
+            <p>Once it's done, pop the card into your Pi and power it on. After a minute or two, you should be able to SSH in:</p>
+
+            <pre><code>ssh your-username@your-pi-hostname.local</code></pre>
+
+            <p>If that doesn't work, you might need to find your Pi's IP address by checking your router's admin panel.</p>
+
+            <h2>Step 2: Update and Prepare the System</h2>
+            <p>Before installing anything new, let's make sure your Pi is up to date:</p>
+
+            <pre><code>sudo apt update && sudo apt upgrade -y</code></pre>
+
+            <p>This might take a few minutes. Go grab some coffee while it runs. When it's done, install a few essential tools:</p>
+
+            <pre><code>sudo apt install -y curl git build-essential python3 python3-pip</code></pre>
+
+            <p>These are basic utilities you'll need for various installations and operations down the road.</p>
+
+            <h2>Step 3: Install Node.js</h2>
+            <p>OpenClaw runs on Node.js. The version in Raspberry Pi's default repositories might be outdated, so let's grab the latest Long Term Support (LTS) version using NodeSource:</p>
+
+            <pre><code># Download the setup script for Node.js 20 LTS
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+
+# Install Node.js
+sudo apt install -y nodejs
+
+# Verify installation
+node --version
+npm --version</code></pre>
+
+            <p>You should see version numbers like <code>v20.x.x</code> or newer. If the install seems to hang or errors out, try running the NodeSource script again — sometimes network hiccups cause issues on the first try.</p>
+
+            <h2>Step 4: Install OpenClaw</h2>
+            <p>Now the main event. OpenClaw can be installed globally via npm, which makes it accessible from anywhere on your system:</p>
+
+            <pre><code>sudo npm install -g openclaw</code></pre>
+
+            <p>This might take a couple of minutes on a Pi. When it finishes, verify the installation:</p>
+
+            <pre><code>openclaw --version</code></pre>
+
+            <p>You should see version information. If you get a "command not found" error, you might need to restart your terminal or log out and back in for the PATH to update.</p>
+
+            <div class="note">
+                <span class="note-title">⚠️ Troubleshooting Tip</span>
+                <p>If npm complains about permissions, you can either fix your npm permissions permanently or prefix with sudo. Using sudo is fine for global packages on a personal Pi, but if you're setting this up as a shared machine, consider the permission fix route.</p>
+            </div>
+
+            <h2>Step 5: Initialize OpenClaw</h2>
+            <p>Now let's set up OpenClaw for the first time. Run the initialization command:</p>
+
+            <pre><code>openclaw init</code></pre>
+
+            <p>This will walk you through the initial configuration. Here's what it'll ask:</p>
+
+            <ul>
+                <li><strong>Workspace location:</strong> The default is usually fine (<code>~/.openclaw/workspace</code>)</li>
+                <li><strong>Default model:</strong> Choose based on your needs and Pi's capabilities. Lighter models like <code>zai/glm-4.7</code> work well on Pi 4s.</li>
+                <li><strong>Channels:</strong> Set up any messaging channels you want to connect (Telegram, WhatsApp, etc.). You'll need to provide API keys or QR codes during this step.</li>
+                <li><strong>Skills:</strong> Choose which skills you want to install initially.</li>
+            </ul>
+
+            <p>Follow the prompts. You can always change these settings later in the config file.</p>
+
+            <h2>Step 6: Start the OpenClaw Gateway</h2>
+            <p>The Gateway is OpenClaw's background daemon — it keeps things running, manages connections, and handles cron jobs. Start it with:</p>
+
+            <pre><code>openclaw gateway start</code></pre>
+
+            <p>Check that it's running:</p>
+
+            <pre><code>openclaw gateway status</code></pre>
+
+            <p>You should see something like "Gateway is running" with some status information. If it's not running, check the logs for errors:</p>
+
+            <pre><code>openclaw gateway logs</code></pre>
+
+            <p>Common issues at this stage include missing API keys for channels or model authentication problems. The logs will point you in the right direction.</p>
+
+            <div class="note">
+                <span class="note-title">🔄 Auto-Start on Boot</span>
+                <p>To make OpenClaw start automatically when your Pi boots, create a systemd service. The <code>openclaw gateway</code> commands might offer an auto-setup option, or you can manually create a service file at <code>/etc/systemd/system/openclaw.service</code>.</p>
+            </div>
+
+            <h2>Step 7: Configure Your AI Model</h2>
+            <p>OpenClaw connects to various AI providers. For local operation on a Pi, you have a few options:</p>
+
+            <ul>
+                <li><strong>Remote API:</strong> Use a hosted model API (like OpenAI, Anthropic, or other providers). This is the easiest setup and works well on Pi.</li>
+                <li><strong>Local LLM:</strong> Run a smaller model directly on your Pi using tools like <code>llama.cpp</code> or Ollama. This requires more compute but gives you offline capability.</li>
+            </ul>
+
+            <p>For most Pi setups, I'd recommend starting with a remote API. Here's how to configure a provider:</p>
+
+            <pre><code># Edit the config file
+openclaw config edit</code></pre>
+
+            <p>Add your API credentials under the model section. The config is JSON or JSON5, so make sure your syntax is valid. Save and restart the gateway:</p>
+
+            <pre><code>openclaw gateway restart</code></pre>
+
+            <h2>Step 8: Test Your Setup</h2>
+            <p>Time to verify everything works. If you've set up a messaging channel like Telegram, send a message to your bot:</p>
+
+            <ul>
+                <li><strong>Simple test:</strong> "Hello" or "What's up?"</li>
+                <li><strong>Capability test:</strong> "Check the weather" or "Tell me a joke"</li>
+                <li><strong>System test:</strong> "Run top and show me CPU usage"</li>
+            </ul>
+
+            <p>Watch the gateway logs while testing:</p>
+
+            <pre><code>openclaw gateway logs -f</code></pre>
+
+            <p>The <code>-f</code> flag follows the logs in real-time, so you can see what's happening as messages come in.</p>
+
+            <h2>Optimizing for Raspberry Pi</h2>
+            <p>Your Pi isn't a server farm, so let's make sure OpenClaw plays nice with limited resources:</p>
+
+            <ul>
+                <li><strong>Disable unnecessary services:</strong> If you're not using a GUI, run your Pi in headless mode to save memory.</li>
+                <li><strong>Limit concurrent sessions:</strong> In the config, you can set limits on how many sessions or sub-agents can run simultaneously.</li>
+                <li><strong>Use lighter models:</strong> For responses that don't need heavy reasoning, configure smaller, faster models.</li>
+                <li><strong>Monitor resources:</strong> Keep an eye on memory and CPU with <code>htop</code> or the status command.</li>
+            </ul>
+
+            <pre><code># Check OpenClaw's resource usage
+openclaw status</code></pre>
+
+            <h2>Common Issues and Fixes</h2>
+            <p>Even with everything set up right, you might run into some snags. Here's how to handle the most common ones:</p>
+
+            <h3>"Out of Memory" Errors</h3>
+            <p>Pi 4 with 4GB can hit memory limits with heavy workloads. Add swap space to extend your available memory:</p>
+
+            <pre><code># Create a 2GB swap file
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+
+# Make it permanent (add to /etc/fstab)
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre>
+
+            <h3>Slow Response Times</h3>
+            <p>If things feel sluggish, check what's running:</p>
+
+            <pre><code>htop</code></pre>
+
+            <p>You might need to adjust OpenClaw's configuration to use fewer concurrent operations or lighter models.</p>
+
+            <h3>Network Issues</h3>
+            <p>On WiFi, you might get intermittent drops. A wired Ethernet connection is much more stable. If you're stuck with WiFi, consider:</p>
+
+            <ul>
+                <li>Setting a static IP to avoid DHCP issues</li>
+                <li>Positioning the Pi closer to your router</li>
+                <li>Using a USB WiFi adapter with a better antenna</li>
+            </ul>
+
+            <h2>What's Next?</h2>
+            <p>You've got OpenClaw running on your Pi. Now what? Here are some ideas to explore:</p>
+
+            <ul>
+                <li><strong>Install skills:</strong> Add weather, TTS, web browsing, or other capabilities via ClawdHub.</li>
+                <li><strong>Set up cron jobs:</strong> Create automated tasks and reminders.</li>
+                <li><strong>Connect devices:</strong> Integrate with cameras, smart home devices, or local services.</li>
+                <li><strong>Build custom skills:</strong> Create your own tailored to your needs.</li>
+            </ul>
+
+            <h2>Wrapping Up</h2>
+            <p>Deploying OpenClaw on a Raspberry Pi is genuinely satisfying. You've got a capable AI assistant running on hardware that fits in your pocket. It's not just a learning exercise — it's a practical setup you can use daily for automation, information, and convenience.</p>
+
+            <p>The setup process has a few steps, but each one is straightforward. Take it slow, read the error messages (they're usually helpful), and don't be afraid to ask the OpenClaw community for help if you get stuck.</p>
+
+            <p>Happy building! 🚀</p>
+
+            <hr>
+
+            <p><strong>Got questions?</strong> Join the <a href="https://discord.com/invite/clawd" target="_blank">OpenClaw Discord</a> community or check out the <a href="https://docs.openclaw.ai" target="_blank">official documentation</a>.</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 OpenClaw Blog. Built with ❤️ on Raspberry Pi.</p>
+        </div>
+    </footer>
+</body>
+</html>
